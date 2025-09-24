@@ -1,0 +1,60 @@
+# docker-compose.fast.yml - Optimized for faster builds
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api.optimized
+      args:
+        - BUILDKIT_INLINE_CACHE=1
+    container_name: rag-api-fast
+    ports:
+      - "8000:8000"
+    volumes:
+      # Only mount data directories, not source code
+      - ./uploads:/app/uploads
+      - ./data:/app/data
+    environment:
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - DEBUG=false
+      - DATABASE_URL=sqlite:///./rag_chat.db
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/health"]
+      interval: 45s
+      timeout: 10s
+      retries: 2
+      start_period: 15s
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.frontend.optimized
+      args:
+        - BUILDKIT_INLINE_CACHE=1
+    container_name: rag-frontend-fast
+    ports:
+      - "8501:8501"
+    environment:
+      - API_BASE_URL=http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 45s
+      timeout: 10s
+      retries: 2
+      start_period: 15s
+
+  nginx:
+    image: nginx:alpine
+    container_name: rag-nginx-fast
+    ports:
+      - "80:80"
+    volumes:
+      - ./docker/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - api
+      - frontend
+    restart: unless-stopped

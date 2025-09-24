@@ -1,0 +1,20 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y gcc g++ curl && rm -rf /var/lib/apt/lists/*
+
+# Copy and install only essential requirements
+COPY requirements-api.txt .
+RUN pip install --no-cache-dir -r requirements-api.txt
+
+# Copy application
+COPY src/ ./src/
+COPY run_api.py .
+COPY .env .
+
+RUN mkdir -p uploads data
+
+EXPOSE 8000
+CMD ["python", "run_api.py"]

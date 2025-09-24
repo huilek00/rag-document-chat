@@ -1,0 +1,8 @@
+# Frontend Framework
+streamlit==1.49.1
+
+# HTTP Client
+requests==2.32.5
+
+# Data handling (minimal)
+pandas==2.3.2

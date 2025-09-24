@@ -1,0 +1,48 @@
+# docker/Dockerfile.api.optimized - Optimized API Container
+FROM python:3.11-slim
+
+# Set environment variables
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
+WORKDIR /app
+
+# Install system dependencies (minimal set)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    gcc \
+    g++ \
+    curl \
+    && rm -rf /var/lib/apt/lists/* \
+    && apt-get clean
+
+# Create requirements with only essential dependencies
+COPY requirements-api.txt .
+
+# Install Python dependencies with optimizations
+RUN pip install --no-cache-dir --compile -r requirements-api.txt \
+    && find /usr/local -depth \( \
+        \( -type d -a \( -name test -o -name tests -o -name '__pycache__' \) \) \
+        -o \( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) \
+    \) -exec rm -rf '{}' +
+
+# Copy only necessary application files
+COPY src/ ./src/
+COPY run_api.py ./
+
+# Create directories
+RUN mkdir -p uploads data
+
+# Create non-root user for security
+RUN adduser --disabled-password --gecos '' apiuser && \
+    chown -R apiuser:apiuser /app
+USER apiuser
+
+EXPOSE 8000
+
+# Optimized health check
+HEALTHCHECK --interval=45s --timeout=10s --start-period=10s --retries=2 \
+    CMD curl -f http://localhost:8000/api/v1/health || exit 1
+
+CMD ["python", "run_api.py"]
