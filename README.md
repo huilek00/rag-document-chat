@@ -1,8 +1,8 @@
 # RAG-Powered Document Chat System
 
-![Home Page UI](screenshots/Screenshot_home.png)
-
 An intelligent document chat system that enables users to upload documents (PDF, TXT, DOCX) and interact with them through natural language queries using **Retrieval-Augmented Generation (RAG)** technology.
+
+![Home Page UI](screenshots/Screenshot_home.png)
 
 ## 🎯 Project Overview
 
@@ -101,16 +101,24 @@ python run_full_stack.py
 
 #### Using the Web Interface
 1. Open http://localhost:8501
+
 ![Home Page](screenshots/Screenshot_home.png)
+
 2. Upload a document (PDF / TXT / DOCX) via the interface
+
 ![Document Page](screenshots/Screenshot_document.png)
+
 3. Wait for processing to complete
+
 4. Navigate to Chat page and ask questions about your document
+
 ![Document Page](screenshots/Screenshot_chat.png)
 
 #### Using the API (Swagger UI)
 1. Open http://localhost:8000/docs
+
 ![Swagger UI](screenshots/Screenshot_SwaggerUI.png)
+
 2. Try the `/api/v1/documents/upload` endpoint
 3. Upload a document using the interface
 4. Use `/api/v1/chat/query` to ask questions
@@ -126,3 +134,9 @@ python run_full_stack.py
 **Getting Help:**
 - Verify API health: `curl http://localhost:8000/api/v1/health`
 - Test individual components before running full system
+
+## 📌 Conclusion & Future Improvements  
+
+This project demonstrates the end-to-end development of a RAG-powered document chat system, from document ingestion and vector storage to natural language querying and deployment. While the current version focuses on text-based documents, there is strong potential to expand the system into a multimodal application.  
+
+Future versions could integrate vision-language models to enable multimodal capabilities, allowing users to not only chat with text documents but also analyze images, scanned documents, and diagrams.  
