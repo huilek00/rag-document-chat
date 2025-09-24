@@ -4,6 +4,8 @@ An intelligent document chat system that enables users to upload documents (PDF,
 
 ![Home Page UI](screenshots/Screenshot_home.png)
 
+[Demo Video](https://drive.google.com/file/d/17xjD-1wAe9tMmJ4j3_9qA-R2gToAWI9W/view?usp=sharing)
+
 ## 🎯 Project Overview
 
 This system demonstrates end-to-end AI application development from document processing to deployment. Users can upload documents, and the system processes them into searchable chunks using vector embeddings, allowing natural language queries with contextual responses and source citations.
