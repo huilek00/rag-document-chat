@@ -4,7 +4,7 @@ An intelligent document chat system that enables users to upload documents (PDF,
 
 ![Home Page UI](screenshots/Screenshot_home.png)
 
-[Demo Video](https://drive.google.com/file/d/17xjD-1wAe9tMmJ4j3_9qA-R2gToAWI9W/view?usp=sharing)
+[Demo Video](https://youtu.be/Zssf9zA_wX8)
 
 ## 🎯 Project Overview
 
